@@ -1,0 +1,50 @@
+lectures = []
+
+count = int(input("How many lecture requests? "))
+
+for idx in range(count):
+    print("\nLecture number", idx + 1)
+    subject = input("Subject / Doctor: ")
+    start_hour = float(input("Start time: "))
+    end_hour = float(input("End time: "))
+    lectures.append([subject, start_hour, end_hour])
+
+# Sort lectures by finish time
+n = len(lectures)
+for i in range(n):
+    for j in range(i + 1, n):
+        if lectures[j][2] < lectures[i][2]:
+            lectures[i], lectures[j] = lectures[j], lectures[i]
+
+approved = []
+declined = []
+last_end = 0
+
+for lec in lectures:
+    if lec[1] >= last_end:
+        approved.append(lec)
+        last_end = lec[2]
+    else:
+        declined.append(lec)
+
+print("\n" + "=" * 48)
+print("HALL SCHEDULE RESULT")
+print("=" * 48)
+print("Total requests:", len(lectures))
+print("Approved lectures:", len(approved))
+print("Declined lectures:", len(declined))
+
+print("\n--- Approved Schedule ---")
+if len(approved) == 0:
+    print("No lectures approved.")
+else:
+    for lec in approved:
+        print(f"  {lec[0]}  |  {lec[1]} - {lec[2]}")
+
+print("\n--- Declined (Conflict) ---")
+if len(declined) == 0:
+    print("No conflicts.")
+else:
+    for lec in declined:
+        print(f"  {lec[0]}  |  {lec[1]} - {lec[2]}")
+print("=" * 48)
